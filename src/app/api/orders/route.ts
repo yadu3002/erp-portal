@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 // import { prisma } from '@/lib/prisma';
 
 // GET /api/orders - List all orders
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     // TODO: Replace with actual Prisma query
     // const orders = await prisma.order.findMany({
@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
       data: [],
       message: 'Orders API - Ready for database integration',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to fetch orders' },
       { status: 500 }
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
       data: { id: 'ORD-TEMP', ...body },
       message: 'Order created successfully',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to create order' },
       { status: 500 }

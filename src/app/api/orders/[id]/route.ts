@@ -3,13 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 
 // GET /api/orders/[id] - Get single order
 export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+  _request: NextRequest,
+  { params: _params }: { params: { id: string } }
 ) {
   try {
     // TODO: Replace with actual Prisma query
     // const order = await prisma.order.findUnique({
-    //   where: { id: params.id },
+    //   where: { id: _params.id },
     //   include: { customer: true, items: { include: { product: true } }, amendments: true },
     // });
 
@@ -18,7 +18,7 @@ export async function GET(
       data: null,
       message: 'Order API - Ready for database integration',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to fetch order' },
       { status: 500 }
@@ -45,7 +45,7 @@ export async function PUT(
       data: { id: params.id, ...body },
       message: 'Order updated successfully',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to update order' },
       { status: 500 }

@@ -2,12 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 // import { prisma } from '@/lib/prisma';
 
 // GET /api/customers - List all customers
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
-    const searchParams = request.nextUrl.searchParams;
-    const query = searchParams.get('q') || '';
-
     // TODO: Replace with actual Prisma query
+    // const searchParams = _request.nextUrl.searchParams;
+    // const query = searchParams.get('q') || '';
     // const customers = await prisma.customer.findMany({
     //   where: query
     //     ? { name: { contains: query, mode: 'insensitive' } }
@@ -20,7 +19,7 @@ export async function GET(request: NextRequest) {
       data: [],
       message: 'Customers API - Ready for database integration',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to fetch customers' },
       { status: 500 }
@@ -42,7 +41,7 @@ export async function POST(request: NextRequest) {
       data: { id: 'C-TEMP', ...body },
       message: 'Customer created successfully',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to create customer' },
       { status: 500 }

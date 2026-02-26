@@ -2,12 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 // import { prisma } from '@/lib/prisma';
 
 // GET /api/products - List all products
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
-    const searchParams = request.nextUrl.searchParams;
-    const query = searchParams.get('q') || '';
-
     // TODO: Replace with actual Prisma query
+    // const searchParams = _request.nextUrl.searchParams;
+    // const query = searchParams.get('q') || '';
     // const products = await prisma.product.findMany({
     //   where: query
     //     ? {
@@ -26,7 +25,7 @@ export async function GET(request: NextRequest) {
       data: [],
       message: 'Products API - Ready for database integration',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to fetch products' },
       { status: 500 }
@@ -48,7 +47,7 @@ export async function POST(request: NextRequest) {
       data: { id: 'P-TEMP', ...body },
       message: 'Product created successfully',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to create product' },
       { status: 500 }

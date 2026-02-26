@@ -89,7 +89,7 @@ export default function ExpensesPage() {
 
       <Card>
         <div className="flex justify-between items-center mb-3">
-          <CardTitle className="mb-0">Today's Log</CardTitle>
+          <CardTitle className="mb-0">Today&apos;s Log</CardTitle>
           <div className="font-mono text-sm text-[#f97316] font-semibold">
             Total: {total.toFixed(2)}
           </div>

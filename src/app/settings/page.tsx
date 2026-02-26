@@ -20,7 +20,7 @@ export default function SettingsPage() {
       <Card>
         <CardTitle className="mb-0">Current Role</CardTitle>
         <p className="text-xs text-[#64748b] my-1.5 mb-2.5">
-          Switch to see the app from each user's perspective
+          Switch to see the app from each user&apos;s perspective
         </p>
         <div className="grid grid-cols-3 gap-2">
           {ROLES.map((role) => (

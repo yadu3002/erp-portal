@@ -1,8 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Card from './Card';
-import CardTitle from './CardTitle';
 import Button from './Button';
 
 interface Product {

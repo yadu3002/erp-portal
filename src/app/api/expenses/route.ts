@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 // import { prisma } from '@/lib/prisma';
 
 // GET /api/expenses - List all expenses
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     // TODO: Replace with actual Prisma query
     // const expenses = await prisma.expense.findMany({
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
       data: [],
       message: 'Expenses API - Ready for database integration',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to fetch expenses' },
       { status: 500 }
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
       data: { id: 'E-TEMP', ...body },
       message: 'Expense created successfully',
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to create expense' },
       { status: 500 }

@@ -284,7 +284,7 @@ export default function NewOrderPage() {
                     }}
                     className="px-3.5 py-2.5 cursor-pointer hover:bg-[#f1f5f9] text-sm text-[#64748b]"
                   >
-                    <span className="text-[#14b8a6] font-semibold">+ Create new product</span> "{productQuery}"
+                    <span className="text-[#14b8a6] font-semibold">+ Create new product</span> &quot;{productQuery}&quot;
                   </div>
                 )}
               </div>

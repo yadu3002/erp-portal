@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import StatusBadge from '@/components/StatusBadge';
 import Button from '@/components/Button';
-import Card from '@/components/Card';
 import UpdateOrderModal from '@/components/UpdateOrderModal';
 
 // Mock data - will be replaced with API calls later
@@ -33,7 +32,18 @@ const PRODUCTS = [
   { id: 'P010', name: 'Bowl 500ml Oval', type: 'Bowl', size: '500ml', variant: 'Standard', defaultPrice: 88 },
 ];
 
-let mockOrders = [
+type Order = {
+  id: string;
+  customerId: string;
+  items: Array<{ productId: string; name: string; qty: number; unit: string; price: number }>;
+  status: 'new' | 'processing' | 'delivered';
+  time: Date;
+  notes: string;
+  amendments: Array<{ note: string; time: Date }>;
+  cashReceived?: boolean;
+};
+
+const mockOrders: Order[] = [
   {
     id: 'ORD-001',
     customerId: 'C003',
@@ -93,8 +103,8 @@ function formatTime(d: Date) {
 export default function OrdersPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
-  const [updatingOrder, setUpdatingOrder] = useState<typeof mockOrders[0] | null>(null);
-  const [orders, setOrders] = useState(mockOrders);
+  const [updatingOrder, setUpdatingOrder] = useState<Order | null>(null);
+  const [orders, setOrders] = useState<Order[]>(mockOrders);
 
   const filteredOrders = orders.filter((order) => {
     if (!searchQuery) return true;
@@ -120,7 +130,7 @@ export default function OrdersPage() {
     <div className="w-full">
       <div className="flex justify-between items-center mb-4">
         <div>
-          <h1 className="text-lg font-bold">Today's Orders</h1>
+          <h1 className="text-lg font-bold">Today&apos;s Orders</h1>
           <div className="text-xs text-[#64748b] font-mono mt-0.5">
             {new Date().toDateString()}
           </div>
@@ -174,7 +184,7 @@ export default function OrdersPage() {
                       <div className="text-xs text-[#64748b] mb-2">
                         {itemCount} {itemCount === 1 ? 'item' : 'items'}
                       </div>
-                      {(order as any).cashReceived && (
+                      {order.cashReceived && (
                         <div className="text-xs text-[#22c55e] font-semibold mb-1">
                           ✓ Cash Received
                         </div>
@@ -260,7 +270,7 @@ export default function OrdersPage() {
             customerName: CUSTOMERS.find((c) => c.id === updatingOrder.customerId)?.name || 'Unknown',
             items: updatingOrder.items,
             notes: updatingOrder.notes,
-            cashReceived: (updatingOrder as any).cashReceived,
+            cashReceived: updatingOrder.cashReceived || false,
           }}
           products={PRODUCTS}
           onUpdate={(updated) => {

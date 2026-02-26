@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import "./globals.css";
 import Nav from "@/components/Nav";
 
